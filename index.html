@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inês Lobo · The Lab</title>
+<meta name="claude:search" content="An interactive pixel-art CV website shaped like a small game: a cosy mid-century room with a cream striped wall and orange wood floor, where a character walks around and clicking furniture opens parts of the CV. Diplomas open education, an arcade cabinet opens projects with screenshots and clips, a globe opens research stays, a bookshelf opens publications, the door opens contact. Retro top-down RPG look, with links to a PDF CV, GitHub and Google Scholar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Inês Lobo</h1>
+    <p>Ph.D. student in socially intelligent agents and games · GAIPS, INESC-ID, Instituto Superior Técnico · Looking for opportunities in Game Development and Games and AI Research</p>
+  </div>
+  <div class="hud">
+    <span class="chip" id="count" aria-live="polite">0 / 12 explored</span>
+    <a class="btn alt" href="https://scholar.google.com/citations?user=xX9_WBkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+    <a class="btn" href="assets/cv/Ines_Lobo_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stage" id="stage">
+    <div class="world" id="world">
+      <canvas id="cv" width="480" height="216" aria-label="Pixel-art room. Use the buttons over each piece of furniture to open CV sections."></canvas>
+      <div class="tip" id="tip"></div>
+    </div>
+    <button class="pan l" id="panL" aria-label="Look left">‹</button>
+    <button class="pan r" id="panR" aria-label="Look right">›</button>
+  </div>
+  <nav class="strip" id="strip" aria-label="Go to a section"></nav>
+  <div class="talk" aria-live="polite">
+    <span class="face" aria-hidden="true">?</span>
+    <div><b>Hint</b><p id="say">Click anything in the room, or walk around with the arrow keys.</p></div>
+  </div>
+  <div class="keys">
+    <span>Click the floor to walk</span>
+    <span><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> or <kbd>WASD</kbd> walk</span>
+    <span><kbd>E</kbd> / <kbd>Enter</kbd> interact</span>
+    <span><kbd>Tab</kbd> jump between objects</span>
+    <span>Click the hint bar for another hint</span>
+  </div>
+  <p class="touchhelp">Tap the floor to walk · tap an object to open it · drag sideways to look around</p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><h2 id="dt"></h2><button class="x" id="dx" aria-label="Close">×</button></div>
+  <div class="db" id="dbody"></div>
+</dialog>
+<dialog id="lb" aria-label="Image">
+  <div class="dh"><h2>Image</h2><button class="x" id="lbx" aria-label="Close">×</button></div>
+  <img id="lbimg" alt="">
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<footer>Pixel-art assets used and inspired by <a href="https://0-mem0ry.itch.io/" target="_blank" rel="noopener">0-mem0ry</a>.</footer>
+
+<script src="assets/room/room.js"></script>
+<script src="js/content.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
