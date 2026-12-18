@@ -144,7 +144,7 @@ function drawPrinter(o){
 function toyDraw(o){({plant:drawPlant,lamp:drawLamp,clock:drawClock,printer:drawPrinter}[o.toy]||drawArt)(o)}
 function toy(id){
  if(id==='clock'){mins+=5;tickAt=tick}
- if(id==='printer'&&tick-printAt>70){printAt=tick;setTimeout(()=>note(`Your CV is printed! <a href="${asset(CV_PDF)}" target="_blank" rel="noopener">Open the PDF ↗</a>`),1200)}
+ if(id==='printer'&&tick-printAt>70){printAt=tick;setTimeout(()=>note(`CV printed. <a href="${asset(CV_PDF)}" target="_blank" rel="noopener">Open the PDF ↗</a>`),1200)}
  if(id==='art')['art1','art2','art3'].forEach((k,i)=>swing[k]=tick+i*5);   // a little one after the other
  if(id==='lamp'){lampOn=!lampOn;if(lampOn)flickerAt=tick}
  if(id==='plant'&&PLANT){if(leaves.length<8)leaves.push({x:PLANT.x+6+Math.random()*20,y:PLANT.y+8+Math.random()*20,floor:PLANT.y+PLANT.im.height-2+Math.random()*6,p:Math.random()*60,rest:0})}
@@ -203,7 +203,7 @@ function open(id){
  bind();modal=true;Object.keys(keys).forEach(k=>keys[k]=false);
  if(!dlg.open)dlg.showModal();
  const was=visited.size;visited.add(id);save();count();
- if(visited.size===order.length&&was<order.length)setTimeout(()=>toast('Achievement unlocked: you explored the whole lab!'),400);
+ if(visited.size===order.length&&was<order.length)setTimeout(()=>toast('Achievement unlocked: whole lab explored'),400);
 }
 function playClips(){dbody.querySelectorAll('video').forEach(v=>{v.muted=true;v.play().catch(()=>{})})}
 function bind(){
@@ -229,9 +229,10 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 let hi=0;document.querySelector('.talk').onclick=()=>hint(true);
 function hint(force){
  const left=order.filter(i=>!visited.has(i)),say=$('say');
- if(!left.length){say.textContent='You found everything! Thanks for visiting the lab.';return}
+ if(!visited.size&&!force){say.textContent='Click anything in the room, or walk with the arrow keys.';return}
+ if(!left.length){say.textContent=`All ${order.length} explored.`;return}
  if(force)hi=(hi+1)%left.length;
- say.textContent=(visited.size?`${visited.size} down, ${left.length} to go. `:'')+tips[left[hi%left.length]];
+ say.textContent=(visited.size?`${visited.size}/${order.length} · `:'')+'Next: '+tips[left[hi%left.length]];
 }
 function count(){$('count').textContent=`${visited.size} / ${order.length} explored`;strip.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('done',visited.has(b.dataset.go)))}
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)}
