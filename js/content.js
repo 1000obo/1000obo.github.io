@@ -144,7 +144,8 @@ const S={
      ['Jan 2022','Author workshop, Social Identity in Agent-Based Models (SIAM) special issue'],
      ['Oct 2021','ACAI summer school on Human-Centered AI, Berlin'],
      ['Jul 2021','International Summer School on AI and Games']])}},
- skills:{t:'Computer · Skills & work',b:()=>`<div class="bars">${[
+ skills:{t:'Computer · Work & skills',b:()=>`<h3>Work experience</h3><div class="item"><b>t_insight</b> <span class="meta">· Digital Marketing Engineer · Lisbon · Sep 2019 – Dec 2020</span><p>Built responsive websites and e-mail marketing campaigns with the design and account teams.</p></div>
+  <h3 style="margin-top:22px">Skills</h3><div class="bars">${[
    ['Programming','C#, C++, C, Python, Java, JavaScript, PHP, SQL, HTML5, CSS'],
    ['AI','LLMs, prompt engineering, RAG, LangChain'],
    ['Game engines','Unity, Godot, GameMaker Studio'],
@@ -154,13 +155,12 @@ const S={
    ['Environments','Visual Studio, Eclipse, Jupyter'],
    ['Other','Git, LaTeX, Canva, WordPress, Twine, Trello, Notion'],
    ['Languages','Portuguese (native), English (proficient)']
-  ].map(([k,v])=>`<div class="bar"><b>${k}</b><div class="chips">${v.split(', ').map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('')}</div>
-  <h3 style="margin-top:22px">Work experience</h3><div class="item"><b>t_insight</b> <span class="meta">· Digital Marketing Engineer · Lisbon · Sep 2019 – Dec 2020</span><p>Built responsive websites and e-mail marketing campaigns with the design and account teams.</p></div>`},
+  ].map(([k,v])=>`<div class="bar"><b>${k}</b><div class="chips">${v.split(/,\s*(?![^()]*\))/).map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('')}</div>`},
  contact:{t:'Door · Contact',b:()=>`<p>The best way to reach me is by e-mail.</p><p style="font-size:20px"><b>ines.lobo@tecnico.ulisboa.pt</b></p><p><button class="btn" id="copyMail">Copy e-mail</button></p><p>Code and projects: ${L(GH,'github.com/1000obo')}</p><p>Publications: ${L(SCHOLAR,'Google Scholar')}</p><p>Full CV: ${L('assets/cv/Ines_Lobo_CV.pdf','CV (PDF)')}</p><p class="meta">GAIPS · INESC-ID, Lisbon, Portugal.</p>`},
 };
 const order=['about','bsc','msc','phd','research','projects','pubs','teach','awards','board','skills','contact'];
 
-const names={contact:'Door · Contact',pubs:'Bookshelf · Publications',bsc:'B.Sc. diploma',msc:'M.Sc. diploma',phd:'Ph.D. diploma',skills:'Computer · Skills & work',teach:'Whiteboard · Teaching',research:'Globe · Research abroad',board:'Corkboard · Outreach',awards:'Trophies · Awards',projects:'Arcade · Projects'};
-const tips={about:'Inês: about me.',bsc:'Left diploma: B.Sc.',msc:'Middle diploma: M.Sc.',phd:'Right diploma: Ph.D.',research:'Globe: research stays abroad.',projects:'Arcade: all projects.',pubs:'Bookshelf: publications.',teach:'Chart on the wall: teaching.',awards:'Trophies: awards.',board:'Corkboard: outreach and service.',skills:'Computer: skills and work.',contact:'Door: contact.'};
+const names={contact:'Door · Contact',pubs:'Bookshelf · Publications',bsc:'B.Sc. diploma',msc:'M.Sc. diploma',phd:'Ph.D. diploma',skills:'Computer · Work & skills',teach:'Whiteboard · Teaching',research:'Globe · Research abroad',board:'Corkboard · Outreach',awards:'Trophies · Awards',projects:'Arcade · Projects'};
+const tips={about:'Inês: about me.',bsc:'Left diploma: B.Sc.',msc:'Middle diploma: M.Sc.',phd:'Right diploma: Ph.D.',research:'Globe: research stays abroad.',projects:'Arcade: all projects.',pubs:'Bookshelf: publications.',teach:'Chart on the wall: teaching.',awards:'Trophies: awards.',board:'Corkboard: outreach and service.',skills:'Computer: work and skills.',contact:'Door: contact.'};
 // short names for the section buttons shown under the room on phones
-const short={about:'About',bsc:'B.Sc.',msc:'M.Sc.',phd:'Ph.D.',research:'Research',projects:'Projects',pubs:'Publications',teach:'Teaching',awards:'Awards',board:'Outreach',skills:'Skills',contact:'Contact'};
+const short={about:'About',bsc:'B.Sc.',msc:'M.Sc.',phd:'Ph.D.',research:'Research',projects:'Projects',pubs:'Publications',teach:'Teaching',awards:'Awards',board:'Outreach',skills:'Work & skills',contact:'Contact'};
