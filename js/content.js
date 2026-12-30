@@ -2,7 +2,7 @@
    CV CONTENT — edit this file to change what the site says.
    ---------------------------------------------------------
    projects : the cartridges in the arcade (and under each diploma).
-              d = 'bsc' | 'msc' | 'phd', c = colour of the card stripe,
+              d = 'personal' | 'bsc' | 'msc' | 'phd', c = colour of the card stripe,
               l = optional link, ph:1 = placeholder card.
    S        : the window for each object in the room.
               t = window title, b = function returning the HTML inside.
@@ -20,6 +20,18 @@ const SCHOLAR='https://scholar.google.com/citations?user=xX9_WBkAAAAJ&hl=en';
    t title · d degree · y year · c stripe colour · p description · f main finding (optional)
    tags · links: [label, url] pairs · m media: image paths, or {v:'clip.mp4', poster:'img.jpg'} for videos */
 const projects=[
+ // ---------- Personal ----------
+ {t:'Draw to Fight',d:'personal',y:'2026',c:'#9b3d5e',
+  p:'A two-player drawing duel for phones. One player draws an attack, the other draws something to stop it, and an AI judge (Google Gemini, image input with JSON output) decides who wins and writes a short fight script. The game then animates the players\' own drawings, stored as pen strokes, so any doodle can bend, squash and shatter without prepared artwork. AI answers are checked as untrusted input, and players can always decide a fight themselves without AI.',
+  tags:['Godot 4','GDScript','Gemini API','LLMs','Procedural animation'],
+  m:[{v:'assets/projects/personal_draw_to_fight.mp4',poster:'assets/projects/personal_draw_to_fight_poster.jpg'},'assets/projects/personal_draw_to_fight_screens.jpg'],
+  links:[['Code',GH+'/draw-to-fight']]},
+ {t:'WordCount',d:'personal',y:'2026',c:'#9b3d5e',
+  p:'A word puzzle for phones: start with a long word and work down to three letters, each new word one letter shorter and close in meaning to the one above. Guesses are checked on the phone with word embeddings (ConceptNet Numberbatch, cosine similarity), with no server. 100 levels in five chapters, with stars, hints and Python tools that check every level can be solved.',
+  f:'Logging refused guesses during playtests showed that requiring each word to start with the last letter of the one before left about one valid answer per word. Making that a bonus ("gold links") raised it to about 14.',
+  tags:['Godot 4','GDScript','Python','Word embeddings','Playtesting'],
+  m:['assets/projects/personal_wordcount.jpg'],
+  links:[['Code',GH+'/wordcount']]},
  // ---------- Ph.D. & research ----------
  {t:'Designing Context-Aware Social Behavior in Agents',d:'phd',y:'2021 – in progress',c:'#4f9cb0',
   p:'Ph.D. thesis (in progress - delivered, waiting to present). How to give agents social behaviour that fits the social context, in three parts: formalising social context in agents (social practices, frames, social identities, LLM self-reflection), studying how people perceive and behave toward agents in different contexts, and authoring that behaviour.',
@@ -71,7 +83,7 @@ const projects=[
   p:'A racing game on a breakfast table, exploring different cameras (overhead, perspective and a chase camera), collisions, textures and lighting, including candles, a day/night mode and car headlights.',
   tags:['three.js','WebGL','3D graphics'],m:['assets/projects/bsc_micromachines.jpg']},
 ];
-const degName={bsc:'B.Sc.',msc:'M.Sc.',phd:'Ph.D. & research'};
+const degName={personal:'Personal',bsc:'B.Sc.',msc:'M.Sc.',phd:'Ph.D. & research'};
 const media=m=>!m||!m.length?'':`<div class="media${m.length>1?' multi':''}">${m.map(x=>typeof x==='string'
   ?`<button class="shot" data-full="${x}" aria-label="Enlarge image"><img src="${asset(x)}" alt="" loading="lazy"></button>`
   :`<video src="${asset(x.v)}" poster="${asset(x.poster)}" muted loop autoplay playsinline></video>`).join('')}</div>${m.length>1?`<div class="mnav"><button data-m="-1" aria-label="Previous">‹</button><span>${m.length} items</span><button data-m="1" aria-label="Next">›</button></div>`:''}`;
@@ -90,7 +102,7 @@ const S={
  bsc:{t:'Diploma · B.Sc.',b:()=>degreeBody('bsc')},
  msc:{t:'Diploma · M.Sc.',b:()=>degreeBody('msc')},
  phd:{t:'Diploma · Ph.D.',b:()=>degreeBody('phd')},
- projects:{t:'Arcade · Projects',b:()=>`<div class="filters" role="group" aria-label="Filter projects">${[['all','All'],['bsc','B.Sc.'],['msc','M.Sc.'],['phd','Ph.D. & research']].map(([k,n],i)=>`<button data-f="${k}" aria-pressed="${i===0}">${n}</button>`).join('')}</div><div class="carts" id="carts">${projects.map(cart).join('')}</div>`},
+ projects:{t:'Arcade · Projects',b:()=>`<div class="filters" role="group" aria-label="Filter projects">${[['all','All'],['personal','Personal'],['phd','Ph.D. & research'],['msc','M.Sc.'],['bsc','B.Sc.']].map(([k,n],i)=>`<button data-f="${k}" aria-pressed="${i===0}">${n}</button>`).join('')}</div><div class="carts" id="carts">${projects.map(cart).join('')}</div>`},
  research:{t:'Globe · Research experience',b:()=>`<div class="pins">${[
    ['Lisbon, Portugal','INESC-ID · Junior Researcher','Feb 2021 – now','HumanE AI Network project and the Geometry Friends Game AI Competition.'],
    ['Tokyo, Japan','National Institute of Informatics (NII) · Research Intern','Jan – Jul 2024','Using Large Language Models and the human-in-the-loop for knowledge graph completion.'],
